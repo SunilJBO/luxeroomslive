@@ -84,7 +84,7 @@ export default function HotelBoardPage({
           <StatCard label="Ready" value={stats.ready} color="bg-emerald-50 border-emerald-100" />
           <StatCard label="Occupied" value={stats.occupied} color="bg-rose-50 border-rose-100" />
           <StatCard label="Dirty" value={stats.dirty} color={stats.dirty > 5 ? "bg-amber-50 border-amber-100" : "bg-white"} />
-          <StatCard label="OOO" value={stats.ooo} color={stats.ooo > 0 ? "bg-red-50 border-red-100" : "bg-white"} />
+          <StatCard label="Maint." value={stats.ooo} color={stats.ooo > 0 ? "bg-red-50 border-red-100" : "bg-white"} />
         </div>
       </div>
 
@@ -178,7 +178,7 @@ export default function HotelBoardPage({
                   </div>
                 ) : (
                   <div className="h-12 flex items-center text-xs text-gray-400 italic">
-                    {status === "vacant_dirty" ? "Housekeeping required" : status === "ooo" ? "Out of order" : "Ready for check-in"}
+                    {status === "vacant_dirty" ? "Housekeeping required" : status === "ooo" ? "Under maintenance" : "Ready for check-in"}
                   </div>
                 )}
               </div>
@@ -324,7 +324,7 @@ function RoomEditModal({
               { s: "vacant_ready", label: "Ready", color: "bg-emerald-100 text-emerald-800 hover:bg-emerald-200" },
               { s: "occupied", label: "Occupied", color: "bg-rose-100 text-rose-800 hover:bg-rose-200" },
               { s: "vacant_dirty", label: "Dirty", color: "bg-amber-100 text-amber-800 hover:bg-amber-200" },
-              { s: "ooo", label: "OOO", color: "bg-slate-100 text-slate-800 hover:bg-slate-200" },
+              { s: "ooo", label: "Maintenance", color: "bg-slate-100 text-slate-800 hover:bg-slate-200" },
             ] as const
           ).map(({ s, label, color }) => (
             <button
@@ -417,7 +417,7 @@ function RoomEditModal({
         {status === "ooo" && (
           <div className="space-y-4 border-t border-gray-100 pt-4">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Reason for OOO</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Reason for Maintenance</label>
               <Input
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}

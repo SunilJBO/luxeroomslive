@@ -36,7 +36,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {data.map(({ hotel, totalRooms, occupied, occupancyRate, roomDots }: any) => (
+        {data.map(({ hotel, totalRooms, occupied, ready, dirty, ooo, occupancyRate, roomDots }: any) => (
           <Card
             key={hotel._id}
             className="p-0 overflow-hidden hover:shadow-md transition-shadow group flex flex-col h-full"
@@ -67,29 +67,41 @@ export default function DashboardPage() {
             </div>
 
             {/* Metrics */}
-            <div className="grid grid-cols-2 divide-x divide-gray-100 bg-gray-50/50 border-b border-gray-100">
+            <div className="grid grid-cols-3 divide-x divide-gray-100 bg-gray-50/50 border-b border-gray-100">
               <div className="p-4 flex flex-col items-center justify-center text-center">
                 <span className="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">
-                  Occupancy
+                  Occupied
                 </span>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-2xl font-bold text-gray-900">
-                    {occupancyRate}%
-                  </span>
-                </div>
+                <span className="text-2xl font-bold text-rose-600">
+                  {occupied}
+                </span>
+                <span className="text-xs text-gray-400 mt-0.5">of {totalRooms}</span>
                 <div className="w-full bg-gray-200 rounded-full h-1.5 mt-2 max-w-[80px]">
                   <div
-                    className="bg-indigo-500 h-1.5 rounded-full"
+                    className="bg-rose-500 h-1.5 rounded-full"
                     style={{ width: `${occupancyRate}%` }}
                   />
                 </div>
               </div>
               <div className="p-4 flex flex-col items-center justify-center text-center">
                 <span className="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">
-                  Total Rooms
+                  Available
                 </span>
-                <span className="text-2xl font-bold text-gray-900">
-                  {totalRooms}
+                <span className="text-2xl font-bold text-emerald-600">
+                  {ready}
+                </span>
+                <span className="text-xs text-gray-400 mt-0.5">ready to sell</span>
+              </div>
+              <div className="p-4 flex flex-col items-center justify-center text-center">
+                <span className="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">
+                  Unavailable
+                </span>
+                <span className="text-2xl font-bold text-amber-500">
+                  {dirty + ooo}
+                </span>
+                <span className="text-xs text-gray-400 mt-0.5">
+                  {dirty > 0 && `${dirty} dirty`}{dirty > 0 && ooo > 0 && " · "}{ooo > 0 && `${ooo} maint.`}
+                  {dirty === 0 && ooo === 0 && "none"}
                 </span>
               </div>
             </div>
@@ -110,7 +122,7 @@ export default function DashboardPage() {
                     .map((dot: any) => {
                       const tooltip = [
                         `Room ${dot.roomNumber}`,
-                        dot.status === "occupied" ? "Occupied" : dot.status === "vacant_ready" ? "Vacant / Ready" : dot.status === "vacant_dirty" ? "Dirty" : "Out of Order",
+                        dot.status === "occupied" ? "Occupied" : dot.status === "vacant_ready" ? "Vacant / Ready" : dot.status === "vacant_dirty" ? "Dirty" : "Maintenance",
                         dot.guestName ? `Guest: ${dot.guestName}` : "",
                         dot.arrivalDate ? `${formatDate(dot.arrivalDate)} → ${formatDate(dot.departureDate || "")}` : "",
                       ]
@@ -151,7 +163,7 @@ export default function DashboardPage() {
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Dirty
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-gray-400" /> OOO
+                  <div className="w-2.5 h-2.5 rounded-full bg-gray-400" /> Maint.
                 </div>
               </div>
             </div>

@@ -10,7 +10,7 @@ export const ROOM_STATUSES: {
   { value: "vacant_ready", label: "Vacant / Ready", color: "bg-emerald-100 text-emerald-800 border-emerald-200", dotColor: "bg-emerald-500", borderColor: "border-l-emerald-500" },
   { value: "occupied", label: "Occupied", color: "bg-rose-100 text-rose-800 border-rose-200", dotColor: "bg-rose-500", borderColor: "border-l-rose-500" },
   { value: "vacant_dirty", label: "Dirty", color: "bg-amber-100 text-amber-800 border-amber-200", dotColor: "bg-amber-400", borderColor: "border-l-amber-500" },
-  { value: "ooo", label: "Out of Order", color: "bg-slate-200 text-slate-700 border-slate-300", dotColor: "bg-gray-400", borderColor: "border-l-gray-400" },
+  { value: "ooo", label: "Maintenance", color: "bg-slate-200 text-slate-700 border-slate-300", dotColor: "bg-gray-400", borderColor: "border-l-gray-400" },
   { value: "blocked", label: "Blocked", color: "bg-purple-100 text-purple-800 border-purple-200", dotColor: "bg-purple-500", borderColor: "border-l-purple-500" },
 ];
 
